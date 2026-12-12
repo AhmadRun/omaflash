@@ -10,7 +10,7 @@
 
 ![Qt 6.12](https://img.shields.io/badge/Qt-6.12-41cd52?logo=qt&logoColor=white)
 ![C++23](https://img.shields.io/badge/C%2B%2B-23-00599c?logo=cplusplus&logoColor=white)
-![Arch Linux](https://img.shields.io/badge/Arch%20%2F%20Omarchy-1793d1?logo=archlinux&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-any%20distro-1793d1?logo=linux&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-yellow)
 
 <br>
@@ -29,14 +29,28 @@ and language as you change them.
 
 ## Install
 
-On **Omarchy** or **Arch Linux**, one line:
+On any recent Linux distribution, one line:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/AhmadRun/omaflash/main/install.sh | bash
 ```
 
-It installs the build tools with `pacman`, builds Omaflash, and puts it in your
-app launcher (<kbd>Super</kbd> + <kbd>Space</kbd>). Run the same line again to update.
+It installs the build tools with your package manager, builds Omaflash, and puts
+it in your app launcher. Run the same line again to update.
+
+| Tested on (Dec 2026) | Qt | Result |
+|---|---|---|
+| Omarchy / Arch Linux | 6.12 | ✅ |
+| Fedora 45 | 6.11 | ✅ |
+| Ubuntu 26.04 LTS | 6.10 | ✅ |
+| Debian 13 (trixie) | 6.8 | ✅ |
+| openSUSE Tumbleweed | 6.12 | ✅ |
+| Alpine Linux | 6.12 | ✅ |
+| Void Linux | 6.12 | ✅ |
+| Debian 12, Ubuntu 24.04 | 6.4 | ❌ Qt too old (needs 6.5+) |
+
+Also works on their relatives (Manjaro, EndeavourOS, CachyOS, Linux Mint, Pop!_OS,
+Rocky, AlmaLinux…) and Solus. Uses `sudo` or `doas`.
 
 To remove it:
 
