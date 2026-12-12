@@ -185,6 +185,15 @@ Writing to a drive stays GUI-only on purpose (it needs the confirm dialog).
 | 6 | CLI, README with screenshot, `cmake --install` to `~/.local` | In the app launcher (Super+Space) |
 | 7 | Optional: GPG verification, PKGBUILD (AUR or local), GitHub CI | — |
 
+## Status (2026-12-12)
+
+Milestones 0–6 are built: `bin/test` passes (28 tests), and the app is installed in
+`~/.local` and appears in the launcher. Defaults chosen for the open questions:
+name `omaflash`, the 18 distributions in `src/catalog.json`, downloads kept in
+`~/Downloads/omaflash/`, kept after writing (delete them from "Downloaded").
+Not done yet: refreshing the catalog from a remote URL, GPG signature checks,
+a PKGBUILD, and a test write to a real USB stick.
+
 ## 10. Open questions
 
 1. Name: keep `omaflash`, or another short lowercase name?
