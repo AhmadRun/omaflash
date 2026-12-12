@@ -44,13 +44,13 @@ if command -v pacman >/dev/null; then
   if pacman -T "${deps[@]}" >/dev/null 2>&1; then
     echo "All already installed."
   else
-    as_root pacman -S --needed --noconfirm "${deps[@]}"
+    as_root pacman -Syu --needed --noconfirm "${deps[@]}"
   fi
 elif command -v apt-get >/dev/null; then
   as_root apt-get update
   as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     build-essential git ca-certificates cmake pkg-config liblzma-dev \
-    qt6-base-dev qt6-declarative-dev qt6-wayland libqt6svg6 \
+    qt6-base-dev qt6-declarative-dev qt6-wayland libqt6svg6 qt6-svg-plugins \
     qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts \
     qml6-module-qtquick-templates qml6-module-qtquick-window qml6-module-qtqml-workerscript \
     udisks2 exfatprogs dosfstools
@@ -61,7 +61,7 @@ elif command -v dnf >/dev/null; then
 elif command -v zypper >/dev/null; then
   as_root zypper --non-interactive install gcc-c++ make git cmake pkgconf xz-devel \
     qt6-base-devel qt6-concurrent-devel qt6-dbus-devel qt6-network-devel qt6-test-devel \
-    qt6-declarative-devel qt6-quickcontrols2-devel qt6-svg qt6-wayland \
+    qt6-declarative-devel qt6-quickcontrols2-devel qt6-svg-devel qt6-wayland \
     udisks2 exfatprogs dosfstools
 elif command -v apk >/dev/null; then
   as_root apk add build-base git cmake samurai pkgconf xz-dev \
