@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Omaflash
+Name[ar]=أومافلاش
+Name[da]=Omaflash
+Comment=Download a Linux distribution and write it to a USB drive
+Comment[ar]=نزّل توزيعة لينكس واكتبها على ذاكرة USB
+Comment[da]=Hent en Linux-distribution og skriv den til et USB-drev
+Exec=omaflash %f
+Icon=omaflash
+Terminal=false
+Categories=Utility;System;
+MimeType=application/x-iso9660-image;application/x-raw-disk-image;application/x-xz;
+Keywords=usb;iso;flash;boot;installer;distro;
+StartupWMClass=omaflash

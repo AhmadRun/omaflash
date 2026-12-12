@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="Sidebar.qml">Sidebar.qml</file>
+        <file alias="DistroGrid.qml">DistroGrid.qml</file>
+        <file alias="DistroDetail.qml">DistroDetail.qml</file>
+        <file alias="FlashProgress.qml">FlashProgress.qml</file>
+        <file alias="DistroBadge.qml">DistroBadge.qml</file>
+        <file alias="AccentButton.qml">AccentButton.qml</file>
+        <file alias="catalog.json">catalog.json</file>
+        <file alias="omaflash.svg">../share/omaflash.svg</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/ar.json">i18n/ar.json</file>
+        <file alias="i18n/da.json">i18n/da.json</file>
+    </qresource>
+</RCC>
