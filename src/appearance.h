@@ -21,6 +21,8 @@ class Appearance : public QObject {
     Q_PROPERTY(QVariantMap colors READ colors NOTIFY changed)
     Q_PROPERTY(bool light READ light NOTIFY changed)
     Q_PROPERTY(int radius READ radius NOTIFY changed)
+    // The app icon drawn in these colors, as a data: URL for an Image.
+    Q_PROPERTY(QString icon READ icon NOTIFY changed)
 
 public:
     // settingsFile is for tests; the app keeps the choice in
@@ -37,6 +39,9 @@ public:
     QVariantMap colors() const;
     bool light() const;
     int radius() const;
+    QString icon() const;
+    // share/omaflash.svg with its Tokyo Night colors swapped for these.
+    QByteArray iconSvg() const;
 
 signals:
     void changed();

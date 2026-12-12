@@ -1,5 +1,6 @@
 #include "appearance.h"
 
+#include <QFile>
 #include <QSettings>
 
 #include <memory>
@@ -101,4 +102,34 @@ QVariantMap Appearance::colors() const {
     // which is meant for borders and comments.
     colors.insert("secondary", mix(background, foreground, light() ? 0.62 : 0.60));
     return colors;
+}
+
+QByteArray Appearance::iconSvg() const {
+    QFile file(":/omaflash.svg");
+    if (!file.open(QIODevice::ReadOnly))
+        return {};
+    QByteArray svg = file.readAll();
+    const QVariantMap c = colors();
+    const QColor back = background();
+    const QColor shadow = light() ? mix(back, foreground(), 0.75) : back.darker(160);
+    const auto hex = [](const QColor &color) { return color.name().toLatin1(); };
+    const QList<std::pair<const char *, QColor>> swaps = {
+        {"#7aa2f7", accent()},
+        {"#7dcfff", mix(accent(), c.value("cyan").value<QColor>(), 0.45)},
+        {"#0e0f17", shadow},
+        {"#c0caf5", light() ? mix(back, foreground(), 0.25) : foreground()},
+        {"#565f89", c.value("muted").value<QColor>()},
+        {"#bb9af7", c.value("magenta").value<QColor>()},
+        {"#1a1b26", accentForeground()},
+    };
+    // Placeholders first, so one swapped color can't be swapped again.
+    for (int i = 0; i < swaps.size(); ++i)
+        svg.replace(swaps[i].first, "@" + QByteArray::number(i) + "@");
+    for (int i = 0; i < swaps.size(); ++i)
+        svg.replace("@" + QByteArray::number(i) + "@", hex(swaps[i].second));
+    return svg;
+}
+
+QString Appearance::icon() const {
+    return "data:image/svg+xml;base64," + QString::fromLatin1(iconSvg().toBase64());
 }

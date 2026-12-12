@@ -87,7 +87,7 @@ Rectangle {
             Layout.bottomMargin: 8
             spacing: 10
             Image {
-                source: "qrc:/omaflash.svg"
+                source: theme.icon
                 sourceSize.width: 26
                 sourceSize.height: 26
             }

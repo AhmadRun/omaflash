@@ -8,10 +8,12 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QKeySequence>
+#include <QPixmap>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickStyle>
 #include <QQuickWindow>
+#include <QSaveFile>
 #include <QTextStream>
 #include <QTimer>
 #include <QUrl>
@@ -20,6 +22,7 @@
 #include <cstdio>
 
 #include "appearance.h"
+
 #include "backend.h"
 #include "downloader.h"
 #include "resolver.h"
@@ -130,6 +133,13 @@ int runCommand(const QStringList &args) {
                   ok ? stdout : stderr);
         return ok ? 0 : 1;
     }
+    // Undocumented: the app icon in the current Omarchy colors, for previews.
+    if (command == "icon") {
+        Theme omarchyTheme(positional.value(0));
+        Appearance appearance(&omarchyTheme);
+        print(QString::fromUtf8(appearance.iconSvg()));
+        return 0;
+    }
     return -1;
 }
 
@@ -138,7 +148,7 @@ int runCommand(const QStringList &args) {
 int main(int argc, char *argv[]) {
     // QGuiApplication aborts without a display, so commands that need none
     // run before it exists, on the offscreen platform.
-    static const QStringList commands = {"list", "resolve", "verify", "--help", "-h", "help", "--version"};
+    static const QStringList commands = {"list", "resolve", "verify", "--help", "-h", "help", "--version", "icon"};
     if (argc > 1 && commands.contains(QString::fromLocal8Bit(argv[1]))) {
         qputenv("QT_QPA_PLATFORM", "offscreen");
         QCoreApplication app(argc, argv);
@@ -167,6 +177,28 @@ int main(int argc, char *argv[]) {
 
     Theme omarchyTheme;
     Appearance theme(&omarchyTheme);
+
+    // The icon follows the theme: the window's, and the launcher's when
+    // Omaflash is installed in ~/.local (a copy the user owns).
+    const auto updateIcon = [&theme] {
+        const QByteArray svg = theme.iconSvg();
+        QPixmap pixmap;
+        if (pixmap.loadFromData(svg, "SVG"))
+            QGuiApplication::setWindowIcon(QIcon(pixmap));
+        const QString installed = QDir::homePath() + "/.local/share/icons/hicolor/scalable/apps/omaflash.svg";
+        if (qEnvironmentVariableIsEmpty("OMARCHY_LOOK_SCREENSHOT") && QFile::exists(installed)) {
+            QFile file(installed);
+            if (file.open(QIODevice::ReadOnly) && file.readAll() != svg) {
+                file.close();
+                if (QSaveFile out(installed); out.open(QIODevice::WriteOnly)) {
+                    out.write(svg);
+                    out.commit();
+                }
+            }
+        }
+    };
+    updateIcon();
+    QObject::connect(&theme, &Appearance::changed, &app, updateIcon);
     Backend backend;
 
     // `omaflash image.iso` or `omaflash open image.iso` (the launcher's %f).
