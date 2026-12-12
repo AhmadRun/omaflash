@@ -50,10 +50,12 @@ elif command -v apt-get >/dev/null; then
   as_root apt-get update
   as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     build-essential git ca-certificates cmake pkg-config liblzma-dev \
-    qt6-base-dev qt6-declarative-dev qt6-wayland libqt6svg6 qt6-svg-plugins \
+    qt6-base-dev qt6-declarative-dev qt6-wayland libqt6svg6 \
     qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts \
     qml6-module-qtquick-templates qml6-module-qtquick-window qml6-module-qtqml-workerscript \
     udisks2 exfatprogs dosfstools
+  # The SVG icon plugin is split out on newer releases only.
+  as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qt6-svg-plugins 2>/dev/null || true
 elif command -v dnf >/dev/null; then
   as_root dnf install -y gcc-c++ make git cmake pkgconf-pkg-config xz-devel \
     qt6-qtbase-devel qt6-qtdeclarative-devel qt6-qtsvg qt6-qtwayland \
