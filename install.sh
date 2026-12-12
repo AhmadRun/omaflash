@@ -23,8 +23,13 @@ fi
 command -v pacman >/dev/null || fail "Omaflash needs Arch Linux or Omarchy (pacman not found)."
 
 bold "1/4  Installing build tools"
-sudo pacman -S --needed --noconfirm base-devel git cmake qt6-base qt6-declarative \
-  qt6-svg qt6-wayland xz udisks2 exfatprogs dosfstools
+DEPS=(base-devel git cmake qt6-base qt6-declarative qt6-svg qt6-wayland xz udisks2 exfatprogs dosfstools)
+# Only ask for sudo when something is actually missing (Omarchy has it all).
+if pacman -T "${DEPS[@]}" >/dev/null 2>&1; then
+  echo "All already installed."
+else
+  sudo pacman -S --needed --noconfirm "${DEPS[@]}"
+fi
 
 bold "2/4  Getting the source"
 if [[ -d "$SRC/.git" ]]; then
