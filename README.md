@@ -2,7 +2,7 @@
 
 <img src="docs/logo.png" width="96" alt="Omaflash logo">
 
-# Omaflash
+# Omaflash (VIBE CODING)
 
 **Download any Linux distribution and write it to a USB drive — the Omarchy way.**
 
